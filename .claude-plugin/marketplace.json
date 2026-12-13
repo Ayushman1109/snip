@@ -1,0 +1,15 @@
+{
+  "name": "ayushman1109",
+  "description": "Skills by Ayushman1109",
+  "owner": {
+    "name": "Ayushman1109",
+    "url": "https://github.com/Ayushman1109"
+  },
+  "plugins": [
+    {
+      "name": "snip",
+      "source": "./",
+      "description": "Show the original figures, diagrams and tables from your files as crops instead of redrawing them."
+    }
+  ]
+}

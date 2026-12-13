@@ -1,6 +1,6 @@
 ---
 name: snip
-description: When the user's shared files (PDFs, slides, notes, scans, photos) contain a figure, diagram, chart or table you would show, crop the original from the file instead of redrawing it as SVG, Mermaid, ASCII or a chart.
+description: Use whenever the user has shared PDFs, slides, lecture notes, scans or photos and wants notes, a summary, a doc, flashcards or an explanation, especially "with diagrams". Their own figures, diagrams, charts and tables come first; crop them from the file instead of drawing new ones with SVG, Mermaid, a doc's diagram tool or a chart.
 ---
 
 # snip
@@ -23,7 +23,9 @@ A crop can also be checked against the source.
 3. Type text and equations only with the source's exact notation. When the
    layout carries the meaning (matrices, derivations, merged-cell tables,
    handwriting), crop instead.
-4. Crop only the figures that answer the request. For long notes or a whole
+4. "Notes with diagrams" from the user's slides or PDFs means *their* diagrams.
+   While reading the material, list which pages hold diagrams, and crop those.
+5. Crop only the figures that answer the request. For long notes or a whole
    chapter, crop the key ones and refer to the rest by number and page. Keep
    the source's order and numbering.
 
@@ -41,6 +43,7 @@ stays in the conversation.
 pages to search for a figure.
 ```bash
 for p in $(seq 1 60); do pdftotext -f $p -l $p notes.pdf - | grep -qi "figure 3.2" && echo $p; done
+for p in $(seq 1 60); do echo "$p $(pdftotext -f $p -l $p slides.pdf - | wc -w)"; done  # few words = diagram slide
 pdftotext -f 47 -l 47 -bbox notes.pdf - | grep -i -A2 ">Fig"   # caption coords, in points
 ```
 
@@ -88,3 +91,9 @@ only. For other pages, ask the user for a screenshot of that page.
 **5. Put it in the output:** embed the image in the doc, slide, page or flashcard,
 or send it as an image file in chat. Add the caption with the page, and your
 explanation beside it.
+
+**In a doc or artifact** (Claude Docs, Slides, a page): insert the crop as an
+image, uploaded the way that tool adds pictures (for Claude Docs: upload the PNG
+as an asset, record it as a blob, then `![alt](blob/<id>)`). Don't rebuild the
+figure with the doc's diagram or chart tool. That tool is only for visuals the
+source doesn't have, and those get the "Drawn by Claude" label.
